@@ -92,9 +92,8 @@ button.submit:disabled{background:var(--hl);color:var(--dim);cursor:not-allowed}
 .hero-title{position:absolute;top:26%;left:0;right:0;margin:0;text-align:center;font-family:var(--display);font-weight:800;font-size:clamp(48px,11vw,92px);line-height:.95;text-transform:uppercase;color:#fff;z-index:5;text-shadow:0 4px 0 #000}
 
 /* Page background: stars + big floating wireframe cubes */
-.cube{will-change:transform}
 @keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx),var(--dy),0)}}
-.bg-fx{position:fixed;inset:0;z-index:-1;pointer-events:none;perspective:900px;background:#000;overflow:hidden;transform:translateZ(0)}
+.bg-fx{position:fixed;inset:0;z-index:-1;pointer-events:none;perspective:900px}
 .bg-fx .st{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%}
 .bg-fx .fl{position:absolute;transform-style:preserve-3d}
 .bg-fx .cube{left:0;top:0}
@@ -155,7 +154,7 @@ footer{margin-top:30px;padding-top:20px;border-top:1px solid var(--border);displ
   </div>
 
   <h1 class="title">Hands on Cyber Security Experience_</h1>
-  <p class="sub">A hands-on, in-person session by Cyscom for anyone curious about security. No prior experience assumed. We provide the labs and the knowledge, you get to learn and practice.</p>
+  <p class="sub">A hands-on, in-person session by Cyscom for anyone curious about security. We provide the labs and the knowledge, you get to learn and practice.</p>
 
   <div class="meta-table">
     <div class="meta-col"><div class="meta-th">DATE</div><div class="meta-td">Wed, 2 Dec 2026</div></div>
@@ -166,7 +165,7 @@ footer{margin-top:30px;padding-top:20px;border-top:1px solid var(--border);displ
 
   <h1 class="title sm">Agenda_</h1>
   <ul class="flags">
-    <li><span class="tag">CTF</span><span>7 beginner Capture The Flag challenges, solved together.</span></li>
+    <li><span class="tag">CTF</span><span>Capture The Flag challenges, solved together.</span></li>
     <li><span class="tag">TOOLS</span><span>A practical first look at tools we use regularly at Cyscom!</span></li>
   </ul>
 
@@ -245,7 +244,7 @@ footer{margin-top:30px;padding-top:20px;border-top:1px solid var(--border);displ
 <script>
 /* CONFIG (same as your earlier version) */
 const GOOGLE_CLIENT_ID = "1089625668836-5e700lui0487lj4taqeknp7a16sti1fk.apps.googleusercontent.com";
-const SHEET_ENDPOINT   = "https://script.google.com/macros/s/AKfycbzgdT-8HGL6Y7DRZZShwvUFLSEaa7TH2vqP3ZLof15WwW5xLSJ0KJAnNdtdL6fBLN6cbA/exec";
+const SHEET_ENDPOINT   = "https://script.google.com/macros/s/AKfycbzXmg2lFlnk2PTpzCPYTkso9YnHDCLcU0EoFpRYvnDEy3EMdqT6sUo0h3aOhmbfkpuh/exec";
 const ALLOWED_DOMAIN   = "vitstudent.ac.in";
 
 const bootData = [
@@ -254,7 +253,7 @@ const bootData = [
   '1 event(s) identified:',
   '  -> ID:    Cyber Genesis EP03',
   '  -> TOPIC: Hands on Cyber Security Experience',
-  '  -> WHEN:  2 Dec 2026, 11:40 - 12:40 (offline)',
+  '  -> WHEN:  2 Dec 2026, 11:40am - 12:40pm',
   '<span class="prompt">@cyscom:~$</span> <span class="cursor"></span>'
 ];
 document.getElementById('bootBody').innerHTML = bootData.map(l => `<div class="term-line">${l}</div>`).join('');
@@ -268,7 +267,7 @@ document.getElementById('bootBody').innerHTML = bootData.map(l => `<div class="t
     `<div class="cube" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;--s:${s}px;--d:${r(14,30)}s">${face}</div>`).join('');
   let h='';
   for(let i=0;i<90;i++) h+=`<i class="st" style="left:${r(0,100)}%;top:${r(0,58)}%;opacity:${r(.3,.9)}"></i>`;
-  [[5,12,96],[88,28,70],[12,64,56],[80,68,110],[45,6,40],[32,30,60],[66,18,36],[50,52,80],[24,86,48],[92,88,64],[70,44,28],[4,40,34]].forEach(([x,y,s])=>{
+  [[5,12,96],[88,28,70],[12,64,56],[80,68,110],[32,30,48],[66,18,36],[24,86,48],[92,88,64]].forEach(([x,y,s])=>{
     h+=`<div class="fl" style="left:${x}%;top:${y}%;--dx:${r(-10,10)}vw;--dy:${r(-14,14)}vh;animation:drift ${r(16,30)}s ease-in-out ${-r(0,20)}s infinite alternate"><div class="cube" style="width:${s}px;height:${s}px;--s:${s}px;--d:${r(22,40)}s">${face}</div></div>`;
   });
   document.getElementById('bgfx').innerHTML=h;
