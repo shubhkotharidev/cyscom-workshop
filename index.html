@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Saira+Extra+Condensed:wght@700;800&display=swap" rel="stylesheet">
-<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root{--bg:#000;--border:#3a3a3a;--hl:#8a8a8a;--text:#d8d8d8;--dim:#8a8a8a;--dark:#555;--red:#ff4040;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--display:"Saira Extra Condensed","Arial Narrow",Impact,sans-serif}
 *{box-sizing:border-box}
@@ -160,7 +159,7 @@ footer{margin-top:30px;padding-top:20px;border-top:1px solid var(--border);displ
     <div class="meta-col"><div class="meta-th">DATE</div><div class="meta-td">Wed, 2 Dec 2026</div></div>
     <div class="meta-col"><div class="meta-th">TIME</div><div class="meta-td">11:40 AM – 12:40 PM</div></div>
     <div class="meta-col"><div class="meta-th">VENUE</div><div class="meta-td">Offline</div></div>
-    <div class="meta-col"><div class="meta-th">CAPACITY</div><div class="meta-td">60 Seats Only</div></div>
+    <div class="meta-col"><div class="meta-th">CAPACITY</div><div class="meta-td">60 / 60 Filled</div></div>
   </div>
 
   <h1 class="title sm">Agenda_</h1>
@@ -171,57 +170,12 @@ footer{margin-top:30px;padding-top:20px;border-top:1px solid var(--border);displ
 
   <h1 class="title sm" style="margin-top:50px">Registration_</h1>
   <div class="window" style="margin-top:15px">
-    <div class="win-bar"><span>~/cyscom/register.sh</span><span id="stageLabel">[ STEP 1/2 ]</span></div>
+    <div class="win-bar"><span>Registration Status</span><span>[ CLOSED ]</span></div>
     <div class="win-body">
-
-      <div id="soldOutStage" class="hide">
-        <p class="gate-msg" style="color:var(--red)">[ERR: CAPACITY_REACHED]<br><br>All 60 seats have been filled. Registration is currently closed.</p>
-      </div>
-
-      <div id="authStage">
-        <p class="gate-msg">Authentication required. Only <code>@vitstudent.ac.in</code> domains are allowed.</p>
-        <div id="gbtn-slot"></div>
-        <div class="denied" id="deniedBox">FATAL: Unauthorized domain. Use your VIT student email.</div>
-      </div>
-
-      <div id="formStage" class="hide">
-        <div class="identity">
-          <img id="idPhoto" src="" alt="">
-          <span id="idEmail"></span>
-          <span class="ok">[ VERIFIED ]</span>
-        </div>
-        <form id="regForm" novalidate>
-          <div class="field">
-            <label for="fName">FULL_NAME</label>
-            <input id="fName" name="name" type="text" placeholder="As printed on ID card" required autocomplete="name">
-          </div>
-          <div class="field">
-            <label for="fReg">REGISTRATION_NUMBER</label>
-            <input id="fReg" name="regno" type="text" placeholder="e.g. 22BCE1234" required autocapitalize="characters" autocomplete="off">
-            <span class="err" id="errReg">Invalid format. Expected /^[0-9]{2}[A-Za-z]{2,5}[0-9]{3,5}$/</span>
-          </div>
-          <div class="field">
-            <label for="fPhone">MOBILE_NUMBER</label>
-            <input id="fPhone" name="phone" type="tel" placeholder="10 digits" required autocomplete="tel">
-            <span class="err" id="errPhone">Invalid format. Expected 10 digits.</span>
-          </div>
-          <button class="submit" type="submit" id="submitBtn">Execute Registration</button>
-        </form>
-      </div>
-
-      <div id="successStage" class="success">
-        <div class="success-box">
-          <div class="term-line"><span class="prompt">@cyscom:~$</span> cat status.log</div>
-          <div class="term-line">[200 OK] Registration committed successfully.</div>
-          <br>
-          <div class="term-line"><span class="prompt">@cyscom:~$</span> cat flag.txt</div>
-          <div class="term-line">flag{see_you_wed_2_dec}</div>
-        </div>
-        <div style="margin-top:25px">
-          <p style="color:var(--dim);margin-bottom:0">Session details have been logged. Check your VIT email closer to the event date. Don't forget to join our WhatsApp group below for important updates.</p>
-        </div>
-      </div>
-
+      <div style="font-family:var(--display);font-size:26px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#fff;margin-bottom:10px">Registrations are closed</div>
+      <div class="term-line">All 60 seats for Cyber Genesis Episode 3 have been filled, so we are no longer accepting registrations.</div>
+      <br>
+      <div class="term-line" style="color:var(--dim)">Thank you for the amazing response! If you have already registered, we'll see you on Wed, 2 Dec at 11:40 AM. Join our WhatsApp group below to stay updated on future events.</div>
     </div>
   </div>
 
@@ -241,11 +195,6 @@ footer{margin-top:30px;padding-top:20px;border-top:1px solid var(--border);displ
 </div>
 
 <script>
-/* CONFIG (same as your earlier version) */
-const GOOGLE_CLIENT_ID = "1089625668836-5e700lui0487lj4taqeknp7a16sti1fk.apps.googleusercontent.com";
-const SHEET_ENDPOINT   = "https://script.google.com/macros/s/AKfycbzXmg2lFlnk2PTpzCPYTkso9YnHDCLcU0EoFpRYvnDEy3EMdqT6sUo0h3aOhmbfkpuh/exec";
-const ALLOWED_DOMAIN   = "vitstudent.ac.in";
-
 const bootData = [
   '<span class="prompt">@cyscom:~$</span> ./scan-events.sh',
   'Initializing...',
@@ -318,72 +267,6 @@ function tick(){
 }
 tick(); setInterval(tick, 1000);
 
-function parseJwt(token){
-  const b = token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');
-  return JSON.parse(decodeURIComponent(atob(b).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join('')));
-}
-
-let currentUser = null;
-
-function handleCredential(response){
-  const payload = parseJwt(response.credential);
-  const email = (payload.email || '').toLowerCase();
-  const deniedBox = document.getElementById('deniedBox');
-  if(!email.endsWith('@' + ALLOWED_DOMAIN)){ deniedBox.classList.add('show'); return; }
-  deniedBox.classList.remove('show');
-  currentUser = payload;
-  document.getElementById('idPhoto').src = payload.picture || '';
-  document.getElementById('idEmail').textContent = email;
-  document.getElementById('fName').value = payload.name || '';
-  document.getElementById('authStage').classList.add('hide');
-  document.getElementById('formStage').classList.remove('hide');
-  document.getElementById('stageLabel').textContent = '[ STEP 2/2 ]';
-}
-
-window.onload = () => {
-  if(window.google && GOOGLE_CLIENT_ID.indexOf('YOUR_') !== 0){
-    google.accounts.id.initialize({client_id: GOOGLE_CLIENT_ID, callback: handleCredential, hd: ALLOWED_DOMAIN});
-    google.accounts.id.renderButton(document.getElementById('gbtn-slot'),
-      {theme:'filled_black', size:'large', shape:'rectangular', text:'signin_with'});
-  } else {
-    document.getElementById('gbtn-slot').innerHTML = '<div style="color:var(--red)">ERR: GOOGLE_CLIENT_ID missing in config.</div>';
-  }
-};
-
-const regForm = document.getElementById('regForm');
-const errReg = document.getElementById('errReg');
-const errPhone = document.getElementById('errPhone');
-const validRegNo = v => /^[0-9]{2}[A-Za-z]{2,5}[0-9]{3,5}$/.test(v.trim());
-const validPhone = v => /^[6-9][0-9]{9}$/.test(v.trim());
-
-regForm.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const name = document.getElementById('fName').value.trim();
-  const regno = document.getElementById('fReg').value.trim();
-  const phone = document.getElementById('fPhone').value.trim();
-  let ok = true;
-  if(!validRegNo(regno)){ errReg.classList.add('show'); ok = false; } else errReg.classList.remove('show');
-  if(!validPhone(phone)){ errPhone.classList.add('show'); ok = false; } else errPhone.classList.remove('show');
-  if(!ok || !currentUser) return;
-
-  const btn = document.getElementById('submitBtn');
-  btn.disabled = true; btn.textContent = 'EXECUTING...';
-  const payload = {name, regno, phone, email: currentUser.email, timestamp: new Date().toISOString()};
-
-  try {
-    if(SHEET_ENDPOINT.indexOf('YOUR_') === 0){
-      console.warn('SHEET_ENDPOINT not configured:', payload);
-    } else {
-      await fetch(SHEET_ENDPOINT, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload)});
-    }
-    document.getElementById('formStage').classList.add('hide');
-    document.getElementById('successStage').classList.add('show');
-    document.getElementById('stageLabel').textContent = '[ SUCCESS ]';
-  } catch(err) {
-    btn.disabled = false; btn.textContent = 'Execute Registration';
-    alert('ERR: Connection refused. Check network and try again.');
-  }
-});
 </script>
 </body>
 </html>
